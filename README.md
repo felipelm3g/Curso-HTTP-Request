@@ -1,6 +1,18 @@
 # Curso HTTP Request (com Postman)
 
-Repositório de apoio para um curso prático de HTTP Requests usando Postman, focado em quem trabalha com integrações. Aqui você vai clonar o projeto, instalar o PHP (sem XAMPP) e subir um servidor local para testar os endpoints no Postman.
+Repositório de apoio para um curso prático de HTTP Requests usando Postman, focado em quem trabalha com integrações. Aqui você vai clonar o projeto, instalar o PHP e subir um servidor local para testar os endpoints no Postman.
+
+## Índice
+- [Cronograma](#cronograma-resumido-e-eficiente)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação rápida (scripts)](#instalação-rápida-scripts)
+- [Instalar PHP (manual)](#instalar-php-manual)
+- [Instalar Git](#instalar-git-se-necessário)
+- [Clonar e executar](#clonar-o-repositório-e-iniciar-o-servidor-php-porta-9000)
+- [Endpoints de exemplo v1](#endpoints-de-exemplo-v1)
+- [Como testar no Postman](#como-testar-no-postman-fluxo-sugerido)
+- [Guia de status codes](#guia-rápido-de-status-codes-para-integrações)
+- [Resultado esperado](#resultado-esperado-do-curso)
 
 ## Cronograma (resumido e eficiente)
 
@@ -65,16 +77,52 @@ No HTTP, toda requisição precisa terminar com algum tipo de resposta válida d
 
 ## Pré-requisitos
 - Git
+- (Opcional) GitHub Desktop (alternativa ao Git no terminal)
+- (Opcional) GitHub CLI (`gh`) para clonar mais rápido
 - Postman (Desktop recomendado)
 - PHP 8.1+ (CLI)
 
-## Instalar PHP sem XAMPP
+## Instalação rápida (scripts)
+
+Se você quiser automatizar a instalação de Git e PHP, use os scripts desta pasta:
+
+### Windows
+1. Clique com o botão direito em `scripts\windows\install-tools.bat`
+2. Escolha “Executar como administrador”
+3. Esse script instala o Chocolatey (se necessário) e instala `git` + `php`
+
+Alternativa via PowerShell (rodando na pasta do projeto):
+
+```powershell
+Start-Process -Verb RunAs -FilePath ".\scripts\windows\install-tools.bat"
+```
+
+### Linux
+
+```bash
+chmod +x scripts/linux/install-tools.sh
+./scripts/linux/install-tools.sh
+```
+
+### macOS
+
+```bash
+chmod +x scripts/macos/install-tools.sh
+./scripts/macos/install-tools.sh
+```
+
+## Instalar PHP (manual)
 
 ### Windows (instalação manual)
 1. Baixe o PHP para Windows (Thread Safe ou Non Thread Safe funcionam para CLI; prefira a versão estável) em: https://windows.php.net/download/
 2. Extraia o `.zip` para um diretório, por exemplo: `C:\php`
 3. Adicione `C:\php` ao PATH:
    - Painel de Controle → Sistema → Configurações avançadas → Variáveis de ambiente → `Path` → Adicionar `C:\php`
+   - (Opcional) via CMD (como Administrador):
+
+```bat
+setx /M PATH "%PATH%;C:\php"
+```
 4. (Opcional) Crie `php.ini`:
    - Copie `php.ini-development` para `php.ini`
 5. Verifique no PowerShell:
@@ -102,21 +150,56 @@ brew install php
 php -v
 ```
 
-## Clonar o repositório e iniciar o servidor PHP (porta 9000)
+## Instalar Git (se necessário)
 
-1. Clone o repositório:
+### Windows (opção via winget)
 
-```bash
-git clone <URL_DO_SEU_REPOSITORIO>
+```powershell
+winget install -e --id Git.Git
+git --version
 ```
 
-2. Entre na pasta clonada:
+### Linux (Ubuntu/Debian)
+
+```bash
+sudo apt update
+sudo apt install -y git
+git --version
+```
+
+### macOS (Homebrew)
+
+```bash
+brew install git
+git --version
+```
+
+## Clonar o repositório e iniciar o servidor PHP (porta 9000)
+
+### Clonar via Git (terminal)
+
+```bash
+git clone https://github.com/felipelm3g/Curso-HTTP-Request.git
+```
+
+### Clonar via GitHub CLI (terminal)
+
+```bash
+gh repo clone felipelm3g/Curso-HTTP-Request
+```
+
+### Clonar via GitHub Desktop
+- File → Clone Repository → URL
+- Cole: https://github.com/felipelm3g/Curso-HTTP-Request
+- Escolha a pasta de destino e conclua o clone
+
+### Entrar na pasta clonada
 
 ```bash
 cd Curso-HTTP-Request
 ```
 
-3. Inicie o servidor embutido do PHP na porta 9000:
+### Iniciar o servidor embutido do PHP na porta 9000
 
 Se os arquivos PHP (por exemplo `index.php`) estiverem na raiz do projeto:
 
@@ -130,8 +213,25 @@ Se existir uma pasta pública (ex.: `public/`) com o arquivo inicial:
 php -S localhost:9000 -t public
 ```
 
-4. Acesse no navegador para conferir que está de pé:
+### Conferir no navegador
 - http://localhost:9000
+
+## Endpoints de exemplo v1
+- GET: http://localhost:9000/v1/get.php
+- POST: http://localhost:9000/v1/post.php
+- PUT: http://localhost:9000/v1/put.php
+- PATCH: http://localhost:9000/v1/patch.php
+- DELETE: http://localhost:9000/v1/delete.php
+
+Sugestões de corpo (JSON) para testar:
+
+```json
+{
+  "id": 123,
+  "name": "Exemplo",
+  "active": true
+}
+```
 
 ## Como testar no Postman (fluxo sugerido)
 - Crie uma Collection “Curso HTTP”.
